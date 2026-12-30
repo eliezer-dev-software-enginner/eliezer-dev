@@ -8,7 +8,8 @@ Aplicação Next.js única que reúne o portfólio (`/`), o blog (`/blog`), o si
 
 - Next.js 16.5.3 com Turbopack, React 19.2.3, TypeScript e CSS Modules/Tailwind.
 - Blog: Firebase client (`lib/blog/firebase.js`) para autenticação Google e escrita; Firebase server (`lib/blog/firebase-server.js`) para leitura em Server Components e rotas de API. O projeto configurado no ambiente local é `app-testes-59cfd` (`NEXT_PUBLIC_FIREBASE_PROJECT_ID` em `.env.local`, não versionado).
-- Posts são lidos com ISR de 3600 s e ordenados por `createdAt`; a criação exige login Google, gera slug único e invalida tags via `/blog/api/revalidate`.
+- Posts são lidos com ISR de 3600 s e ordenados por `createdAt`; criação, edição e exclusão exigem login Google, garantem slug único e invalidam o cache via `/blog/api/revalidate`.
+- Na página de leitura, usuários autenticados veem `PostActions` (Editar/Excluir). "Editar" abre `/blog/create?id=<docId>&mode=edit` em nova aba com o botão "Salvar alterações"; "Excluir" pede `window.confirm` antes de apagar o documento.
 
 ## Documentação de código
 

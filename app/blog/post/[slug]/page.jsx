@@ -4,6 +4,7 @@ import { FIREBASE_COLLECTIONS } from '@/lib/blog/collections';
 import Link from 'next/link';
 import { serverDb } from '@/lib/blog/firebase-server';
 import { ArticleViewer } from '../../components/ui/ArticleViewer/ArticleViewer';
+import PostActions from '../../components/PostActions';
 import styles from './page.module.css';
 
 // Revalidação a cada 1 hora (3600 segundos)
@@ -137,6 +138,7 @@ export default async function PostPage({ params }) {
           <h1 className={styles.title}>
             {post.title}
           </h1>
+          <PostActions postId={post.id} slug={post.slug || slug} />
         </header>
 
         <ArticleViewer content={post.content} />

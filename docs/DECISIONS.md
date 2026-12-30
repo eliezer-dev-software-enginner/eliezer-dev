@@ -1,5 +1,17 @@
 # Decisões Arquiteturais — eliezer-dev
 
+## 2026-12-30 — Edição e exclusão de posts
+
+**Decisão:** reutilizar `/blog/create` para edição via `?id=<docId>&mode=edit`, com `PostActions` na página do post para abrir o formulário em nova aba (`noopener,noreferrer`) e excluir somente após `window.confirm`.
+
+**Motivo:** o pedido exige passar `id` e modo de edição na URL e um botão de salvar alterações na nova aba, sem criar uma rota duplicada de formulário. No modo de edição o slug armazenado é preservado ao alterar apenas o título (evitando quebrar links já publicados), e a unicidade de slug ignora o documento atual. Na criação, o fluxo de abertura em nova aba antes dos `await` permanece intacto.
+
+**Cache:** `/blog/api/revalidate` passou a aceitar `{ slugs?: string[] }` e a chamar `revalidatePath('/blog')` e `revalidatePath('/blog/post/<slug>')` além das tags existentes, para que edição e exclusão apareçam sem aguardar os 3600 s de ISR. A exclusão usa `router.replace('/blog')` para que Voltar não reabra o post removido.
+
+**Validação:** `npx tsc --noEmit`, `npm run build` e `eslint` nos arquivos alterados; verificação manual do fluxo com sessão Google ainda pendente.
+
+---
+
 ## 2026-12-30 — Atualização do Next.js para 16.5.3
 
 **Decisão:** atualizar `next` e `eslint-config-next` de 16.1.6 para 16.5.3.

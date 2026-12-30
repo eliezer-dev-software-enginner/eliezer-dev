@@ -10,9 +10,9 @@
 
 ## Correções identificadas durante a documentação
 
-- `app/blog/api/revalidate/route.js` invalida as tags `posts` e `/`, mas `getPosts()` em `app/blog/page.jsx` usa ISR por tempo (3600 s) sem `unstable_cache` com a tag `posts`. Hoje a listagem da home do blog não é atualizada de imediato após publicar; avaliar ligar a leitura à tag ou invalidar `/blog` com `revalidatePath`.
-- `npm run lint` reporta 23 erros e 8 avisos pré-existentes (entre eles `react-hooks/set-state-in-effect` em `app/blog/create/page.jsx` e `app/blog/login/page.jsx`, e `no-explicit-any` em `app/solucoes/plics-sw/lib/*`). Nenhum foi introduzido pelo lote de documentação.
+- `getPosts()` em `app/blog/page.jsx` ainda usa ISR por tempo (3600 s) sem `unstable_cache` com a tag `posts`; `/blog/api/revalidate` já resolve isso com `revalidatePath('/blog')`, mas a tag `posts` continua sem consumidor de cache.
+- `npm run lint` reporta erros e avisos pré-existentes em outras áreas (entre eles `react-hooks/set-state-in-effect` em `app/blog/login/page.jsx` e `no-explicit-any` em `app/solucoes/plics-sw/lib/*`). O erro de `set-state-in-effect` de `app/blog/create/page.jsx` foi eliminado ao mover a geração de slug para o handler de digitação.
 
 ## Validação pendente
 
-- Testar a publicação real com sessão Google autenticada no navegador para confirmar a abertura em nova aba sob bloqueadores de pop-up (até agora validados build, dev e o código do fluxo).
+- Testar no navegador, com sessão Google autenticada, a publicação (abertura em nova aba sob bloqueadores de pop-up), a edição (`?id=...&mode=edit` + "Salvar alterações") e a exclusão com confirmação/cancelamento (até agora validados build, dev e o código do fluxo).
