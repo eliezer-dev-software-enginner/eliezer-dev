@@ -1,6 +1,13 @@
 import { NextResponse } from 'next/server';
 import { revalidateTag, revalidatePath } from 'next/cache';
 
+/**
+ * Invalida caminhos e tags do cache sob demanda, ou o conjunto completo
+ * (`/blog`, `/blog/api/posts`, tags `posts` e `homepage`) quando `all: true`.
+ * Sem autenticação: não altera dados do Firestore, apenas o cache de leitura.
+ * @param {Request} request JSON `{ paths?: string[], tags?: string[], all?: boolean }`
+ * @returns {Promise<Response>} JSON com o resumo do que foi invalidado
+ */
 export async function POST(request) {
   try {
     const body = await request.json();

@@ -1,6 +1,12 @@
 import { NextResponse } from 'next/server';
 import { revalidatePath, revalidateTag } from 'next/cache';
 
+/**
+ * Atalho sem parâmetros para limpeza completa do cache do blog
+ * (`/blog`, `/blog/api/posts`, tags `posts` e `homepage`), com cabeçalhos que
+ * desabilitam cache HTTP na resposta.
+ * @returns {Promise<Response>} JSON `{ success, message, revalidated }`
+ */
 export async function POST() {
   try {
     // Força revalidação completa

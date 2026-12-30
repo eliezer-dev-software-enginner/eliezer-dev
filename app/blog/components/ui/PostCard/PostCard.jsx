@@ -8,8 +8,9 @@ import styles from './PostCard.module.css';
  * @param {string} props.content - Resumo do conteúdo
  * @param {Date | string | number} props.date - Data do post
  * @param {string} [props.author] - Nome do autor
- * @param {React.ElementType} [props.as] - Componente de Link (ex: 'a', Link do Next.js). Default: 'a'
- * @param {object} [props.rest] - Outras props passadas para o componente Link (href, to, onClick, etc)
+ * @param {React.ElementType} [props.as='a'] - Componente usado como wrapper do card (ex: 'a', Link do Next.js)
+ * @param {...object} props.rest - Demais props repassadas ao wrapper (href, onClick, etc.)
+ * @returns {React.ReactElement} Card clicável com data formatada em pt-BR e resumo do post
  */
 export const PostCard = ({
   title,

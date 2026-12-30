@@ -17,10 +17,13 @@ const components = {
 };
 
 /**
- * Componente para renderizar conteúdo Markdown com estilos padrão.
+ * Renderiza o conteúdo Markdown de um post com GFM habilitado e estilos do
+ * módulo local. Links renderizados abrem em nova aba com `noopener noreferrer`
+ * para não expor o contexto da página de origem.
  *
  * @param {object} props
- * @param {string} props.content - String contendo Markdown
+ * @param {string} props.content - Conteúdo Markdown completo do post
+ * @returns {React.ReactElement} Artigo HTML estilizado
  */
 export const ArticleViewer = ({ content }) => {
   return (

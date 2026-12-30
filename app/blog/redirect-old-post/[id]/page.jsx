@@ -4,7 +4,13 @@ import { query, collection, where, getDocs } from 'firebase/firestore';
 import { serverDb } from '@/lib/blog/firebase-server';
 import { FIREBASE_COLLECTIONS } from '@/lib/blog/collections';
 
-// Server-side redirect from old ID-based URLs to new slug-based URLs
+/**
+ * Redireciona URLs antigas baseadas em ID do documento para `/blog/post/<slug>`.
+ * `__name__` é o campo pseudo do Firestore que corresponde ao ID do documento;
+ * sem slug ou em qualquer falha, redireciona para `/` em vez de exibir erro.
+ * @param {{ params: Promise<{ id: string }> }} params ID legado do post
+ * @returns {Promise<never>} Redirecionamento do Next.js
+ */
 export default async function RedirectPage({ params }) {
   const { id } = await params;
 

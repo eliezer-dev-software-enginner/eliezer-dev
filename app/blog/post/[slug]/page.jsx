@@ -4,12 +4,19 @@ import { FIREBASE_COLLECTIONS } from '@/lib/blog/collections';
 import Link from 'next/link';
 import { serverDb } from '@/lib/blog/firebase-server';
 import { ArticleViewer } from '../../components/ui/ArticleViewer/ArticleViewer';
+import PostActions from '../../components/PostActions';
 import styles from './page.module.css';
 
 // Revalidação a cada 1 hora (3600 segundos)
 export const revalidate = 3600;
 
-// Generate metadata for SEO
+/**
+ * Gera metadados SEO/OpenGraph/Twitter a partir do documento do post.
+ * Em caso de erro no Firestore ou post inexistente, devolve metadados de
+ * "Post não encontrado" em vez de falhar a renderização da rota.
+ * @param {{ params: Promise<{ slug: string }> }} params Parâmetros dinâmicos da rota
+ * @returns {Promise<object>} Objeto `Metadata` do Next.js
+ */
 export async function generateMetadata({ params }) {
   const { slug } = await params;
 
@@ -62,7 +69,11 @@ export async function generateMetadata({ params }) {
   };
 }
 
-// Server-side data fetching
+/**
+ * Consulta o primeiro documento cujo campo `slug` corresponde ao valor da URL.
+ * @param {string} slug Slug amigável vindo de `/blog/post/[slug]`
+ * @returns {Promise<object | null>} Post com `id`, ou `null` quando não existe/erro
+ */
 async function getPost(slug) {
   try {
     const postsQuery = query(collection(serverDb, FIREBASE_COLLECTIONS.POSTS), where('slug', '==', slug));
@@ -79,6 +90,13 @@ async function getPost(slug) {
   }
 }
 
+/**
+ * Página de leitura de um post (ISR a cada 3600 s). Exibe estado "Post não
+ * encontrado" com link de volta quando o slug não existe no Firestore; a data
+ * converte `Timestamp` do Firestore para `pt-BR`, caindo em "Data desconhecida".
+ * @param {{ params: Promise<{ slug: string }> }} params Parâmetros dinâmicos da rota
+ * @returns {Promise<React.ReactElement>} Artigo ou estado de não encontrado
+ */
 export default async function PostPage({ params }) {
   const { slug } = await params;
   const post = await getPost(slug);
@@ -120,6 +138,7 @@ export default async function PostPage({ params }) {
           <h1 className={styles.title}>
             {post.title}
           </h1>
+          <PostActions postId={post.id} slug={post.slug || slug} />
         </header>
 
         <ArticleViewer content={post.content} />
