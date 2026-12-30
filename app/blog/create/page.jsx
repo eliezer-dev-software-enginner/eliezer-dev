@@ -51,6 +51,12 @@ export default function CreatePostPage() {
 
     setIsSubmitting(true);
 
+    // Abre a aba ainda dentro do evento de clique para evitar bloqueio de pop-up
+    const postTab = window.open('', '_blank');
+    if (postTab) {
+      postTab.opener = null;
+    }
+
     try {
       // Check if slug already exists
       const postsQuery = query(
@@ -87,8 +93,16 @@ export default function CreatePostPage() {
         console.warn('Não foi possível limpar o cache:', revalidateError);
       }
 
+      const postUrl = `/blog/post/${encodeURIComponent(finalSlug)}`;
+      if (postTab) {
+        postTab.location.href = postUrl;
+      } else {
+        window.open(postUrl, '_blank', 'noopener,noreferrer');
+      }
+
       router.push('/blog');
     } catch (error) {
+      postTab?.close();
       console.error('Erro ao adicionar documento: ', error);
       alert('Ocorreu um erro ao criar o post.');
     } finally {
