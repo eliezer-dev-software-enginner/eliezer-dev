@@ -19,6 +19,14 @@ import styles from './page.module.css';
 import { useAuth } from '../context/AuthContext';
 import { useRouter } from 'next/navigation';
 
+/**
+ * Formulário autenticado de publicação de posts no Firestore.
+ * Gera o slug a partir do título a cada alteração deste (o campo continua
+ * editável enquanto o título não muda), garante unicidade
+ * contra os slugs já existentes, invalida o cache do blog e abre o post
+ * recém-publicado em uma nova aba do navegador.
+ * @returns {React.ReactElement} Formulário, ou estado de carregamento/redirecionamento
+ */
 export default function CreatePostPage() {
   const { user, loading } = useAuth();
   const [title, setTitle] = useState('');
@@ -42,6 +50,15 @@ export default function CreatePostPage() {
     }
   }, [user, loading, router]);
 
+  /**
+   * Publica o post após validar título, conteúdo e slug único.
+   * A aba de destino é aberta no início do handler, ainda dentro da ativação
+   * do clique: abri-la depois dos `await` do Firestore faria o navegador
+   * bloquear a janela como pop-up. Em caso de falha, a aba vazia é fechada;
+   * no sucesso, ela recebe `/blog/post/<slug>` e a aba atual volta para `/blog`.
+   * @param {React.FormEvent<HTMLFormElement>} e Evento de submit do formulário
+   * @returns {Promise<void>}
+   */
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!title || !content || !slug) {

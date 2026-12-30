@@ -3,6 +3,14 @@ import { serverDb } from '@/lib/blog/firebase-server';
 import { possuiSegredoAdminValido } from '@/lib/blog/adminAuth';
 import { NextResponse } from 'next/server';
 
+/**
+ * Inspeciona caminhos candidatos de coleção do Firestore e localiza um post
+ * específico para diagnóstico de migração. Requer `Authorization: Bearer` com
+ * `ADMIN_API_SECRET`; erros por coleção inexistente são registrados no próprio
+ * resultado sem abortar a inspeção das demais.
+ * @param {Request} request Requisição HTTP com o segredo administrativo
+ * @returns {Promise<Response>} JSON com contagens, títulos e o post-alvo
+ */
 export async function GET(request) {
   if (!possuiSegredoAdminValido(request)) {
     return NextResponse.json(

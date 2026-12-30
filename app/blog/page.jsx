@@ -11,6 +11,13 @@ import styles from './page.module.css';
 // Revalidação a cada 1 hora (3600 segundos)
 export const revalidate = 3600;
 
+/**
+ * Busca todos os posts do Firestore em ordem decrescente de criação.
+ * Em caso de erro de rede ou configuração, devolve lista vazia para que a
+ * página renderize o estado "Nenhum post encontrado" em vez de quebrar o build
+ * de ISR; o erro permanece registrado no console do servidor.
+ * @returns {Promise<Array<object>>} Documentos com `id` e campos do post
+ */
 async function getPosts() {
   try {
     const postsCollection = collection(serverDb, FIREBASE_COLLECTIONS.POSTS);
@@ -27,6 +34,12 @@ async function getPosts() {
   }
 }
 
+/**
+ * Página inicial do blog (ISR a cada 3600 s), com apresentação do autor e
+ * grade de cards. O resumo de cada card vem de `createExcerpt`, e a data
+ * aceita tanto `Timestamp` do Firestore quanto valores já convertidos.
+ * @returns {Promise<React.ReactElement>} Lista de posts ou estado vazio com link de criação
+ */
 export default async function HomePage() {
   const posts = await getPosts();
 

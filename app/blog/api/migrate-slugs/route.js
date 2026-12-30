@@ -5,6 +5,14 @@ import { generateSlug, generateUniqueSlug } from '@/lib/blog/slug';
 import { FIREBASE_COLLECTIONS } from '@/lib/blog/collections';
 import { possuiSegredoAdminValido } from '@/lib/blog/adminAuth';
 
+/**
+ * Preenche o campo `slug` nos documentos legados que ainda não possuem um,
+ * gerando slugs únicos a partir do título e registrando cada decisão no log.
+ * Requer `Authorization: Bearer` com `ADMIN_API_SECRET`; posts que já têm slug
+ * são apenas contabilizados como `skipped`.
+ * @param {Request} request Requisição HTTP com o segredo administrativo
+ * @returns {Promise<Response>} JSON com `migrated`, `skipped`, `total` e `log`
+ */
 export async function POST(request) {
   if (!possuiSegredoAdminValido(request)) {
     return Response.json(

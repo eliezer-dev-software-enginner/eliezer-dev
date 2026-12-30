@@ -23,6 +23,8 @@ const outfit = Montserrat({
   weight: ['700', '800'],
 });
 
+// Força renderização dinâmica do layout no servidor; o cabeçalho depende do
+// estado de autenticação do Firebase.
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
@@ -65,6 +67,12 @@ export const metadata = {
   },
 };
 
+/**
+ * Layout raiz do blog: aplica as duas variáveis de fonte e envolve o conteúdo
+ * em `AuthProvider`, `Header` e `Footer`.
+ * @param {{ children: React.ReactNode }} props Conteúdo das rotas sob `/blog`
+ * @returns {React.ReactElement} Estrutura compartilhada do blog
+ */
 export default function RootLayout({
   children,
 }: {

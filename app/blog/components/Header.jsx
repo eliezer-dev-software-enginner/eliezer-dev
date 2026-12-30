@@ -4,6 +4,11 @@ import Link from 'next/link';
 import { useAuth } from '../context/AuthContext';
 import styles from './Header.module.css';
 
+/**
+ * Navegação do blog: exibe "Criar Post"/"Sair" e o avatar quando autenticado,
+ * ou o link de login quando não há sessão.
+ * @returns {React.ReactElement} Cabeçalho reativo a `useAuth`
+ */
 export default function Header() {
   const { user, logOut } = useAuth();
 

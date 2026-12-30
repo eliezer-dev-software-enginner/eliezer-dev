@@ -5,6 +5,11 @@ import { useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import styles from './page.module.css';
 
+/**
+ * Tela de login com Google. Redireciona automaticamente para `/blog` quando
+ * `useAuth` já possui usuário autenticado.
+ * @returns {React.ReactElement} Botão de autenticação e mensagens de erro
+ */
 export default function LoginPage() {
   const { user, googleSignIn } = useAuth();
   const router = useRouter();
@@ -15,6 +20,11 @@ export default function LoginPage() {
     }
   }, [user, router]);
 
+  /**
+   * Dispara o login via Google; falhas (popup bloqueado/fechado) são exibidas
+   * ao usuário e registradas no console sem interromper a página.
+   * @returns {Promise<void>}
+   */
   const handleLogin = async () => {
     try {
       await googleSignIn();

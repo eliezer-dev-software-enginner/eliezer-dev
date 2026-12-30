@@ -8,6 +8,13 @@ import { NextResponse } from 'next/server';
 export const revalidate = 300;
 export const dynamic = 'force-dynamic';
 
+/**
+ * Expõe os posts ordenados do mais recente ao mais antigo para consumidores
+ * externos. Os cabeçalhos `no-store` impedem cache em CDN/Vercel: os dados
+ * vêm direto do Firestore e o `revalidate = 300` não é aplicado a esta rota
+ * por causa de `dynamic = 'force-dynamic'`.
+ * @returns {Promise<Response>} JSON `{ success, data, cachedAt }` ou erro 500
+ */
 export async function GET() {
   try {
     const postsCollection = collection(serverDb, FIREBASE_COLLECTIONS.POSTS);
