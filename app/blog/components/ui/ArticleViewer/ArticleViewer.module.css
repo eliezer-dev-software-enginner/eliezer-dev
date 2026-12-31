@@ -7,7 +7,10 @@
   font-family: var(--font-inter);
 }
 
-.content h1, .content h2, .content h3, .content h4 {
+.content h1,
+.content h2,
+.content h3,
+.content h4 {
   font-family: var(--font-outfit);
   font-weight: 700;
   color: var(--foreground);
@@ -15,12 +18,19 @@
   margin-bottom: 1rem;
 }
 
-.content h1 { font-size: 2.25rem; }
-.content h2 { font-size: 1.875rem; }
-.content h3 { font-size: 1.5rem; }
+.content h1 {
+  font-size: 2.25rem;
+}
+.content h2 {
+  font-size: 1.875rem;
+}
+.content h3 {
+  font-size: 1.5rem;
+}
 
 .content p {
   margin-bottom: 1.25rem;
+  color: white;
 }
 
 .content a {
@@ -29,7 +39,8 @@
   text-underline-offset: 4px;
 }
 
-.content ul, .content ol {
+.content ul,
+.content ol {
   margin-bottom: 1.25rem;
   padding-left: 1.5rem;
 }
